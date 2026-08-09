@@ -1,0 +1,23 @@
+"use client";
+
+interface NotesErrorProps {
+  error: Error & { digest?: string };
+  reset: () => void;
+}
+
+export default function NotesError({
+  error,
+  reset,
+}: NotesErrorProps) {
+  console.error(error);
+
+  return (
+    <div>
+      <h2>Something went wrong while loading notes.</h2>
+
+      <button type="button" onClick={() => reset()}>
+        Try again
+      </button>
+    </div>
+  );
+}
